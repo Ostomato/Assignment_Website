@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Analytics Dashboard — EduMarket</title>
+<meta name="description" content="Projected user growth, revenue models, and cost-benefit analysis for the EduMarket student marketplace prototype." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="analytics">
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-badge">E</span> EduMarket</a>
+    <nav class="nav">
+      <a href="index.html" data-nav="index">Home</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="analytics.html" data-nav="analytics">Analytics</a>
+      <a href="report.html" data-nav="report">Report</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container page-header">
+    <p class="eyebrow-page">Page 4 — Analytics Dashboard</p>
+    <h1>Financial Projections</h1>
+  </div>
+
+  <div class="container" style="padding-bottom:40px">
+    <section class="formula">
+      <h2 style="font-size:20px">Revenue Model</h2>
+      <div class="line" style="margin-top:12px"><span style="color:var(--muted)">Total Revenue </span><strong>R = (x · P_s) + (y · P_t)</strong></div>
+      <div class="line"><span style="color:var(--muted)">Net Profit </span><strong>π = R − C_f</strong></div>
+      <div class="vars">
+        <div>x = monthly premium subscribers</div>
+        <div>y = transactional product sales</div>
+        <div>P_s = R50.00 (subscription)</div>
+        <div>P_t = R150.00 (avg transaction)</div>
+        <div>C_f = R450.00 (fixed overheads)</div>
+      </div>
+    </section>
+
+    <section class="grid grid-2" style="margin-top:32px">
+      <div class="slider-card">
+        <label>Subscribers (x): <span id="subs-val">120</span></label>
+        <input id="subs" type="range" min="0" max="500" value="120" />
+      </div>
+      <div class="slider-card">
+        <label>Transactions (y): <span id="txns-val">40</span></label>
+        <input id="txns" type="range" min="0" max="300" value="40" />
+      </div>
+    </section>
+
+    <section class="grid grid-3" style="margin-top:32px">
+      <div class="kpi accent"><p class="label">Total Revenue</p><p class="value" id="kpi-revenue">R0</p></div>
+      <div class="kpi"><p class="label">Fixed Costs</p><p class="value">R450</p></div>
+      <div class="kpi accent"><p class="label">Net Profit (π)</p><p class="value" id="kpi-profit">R0</p></div>
+    </section>
+
+    <section class="card" style="margin-top:40px">
+      <h2 style="font-size:20px">12-Month Revenue Projection (5% MoM growth)</h2>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <section class="table-wrap" style="margin-top:32px">
+      <table>
+        <thead><tr><th>Month</th><th style="text-align:right">Subscribers</th><th style="text-align:right">Transactions</th><th style="text-align:right">Revenue</th></tr></thead>
+        <tbody id="projection-body"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> EduMarket — TUT Joint Group Assignment prototype.</p>
+    <p>Digital Entrepreneurship for Sustainable Community Development — South Africa.</p>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="app.js"></script>
+</body>
+</html>

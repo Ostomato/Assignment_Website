@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Marketplace — EduMarket</title>
+<meta name="description" content="Student marketplace prototype with AI chatbot support, automated seller notifications, and an embedded Java terminal demo." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="shop">
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-badge">E</span> EduMarket</a>
+    <nav class="nav">
+      <a href="index.html" data-nav="index">Home</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="shop.html" data-nav="shop">Shop</a>
+      <a href="analytics.html" data-nav="analytics">Analytics</a>
+      <a href="report.html" data-nav="report">Report</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container page-header">
+    <p class="eyebrow-page">Page 3 — E-Commerce Prototype</p>
+    <h1>Student Marketplace</h1>
+    <p style="color:var(--muted);max-width:640px;margin-top:12px">A peer-to-peer storefront combining second-hand textbooks with subscription-based tutoring — all priced in ZAR.</p>
+  </div>
+
+  <div class="container" style="padding-bottom:40px">
+    <div class="grid grid-3" id="products"></div>
+
+    <div class="grid grid-2" style="margin-top:64px">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px"><span class="icon-badge">🤖</span><h3>AI Support Chatbot</h3></div>
+        <p style="margin-top:12px">Simulated with a no-code tool (Landbot / Tidio) — automates customer support for common queries: shipping, returns, account issues.</p>
+        <div class="chat">
+          <div class="bubble">Hi 👋 How can I help today?</div>
+          <div class="bubble me">Where is my order?</div>
+          <div class="bubble">Let me check that for you. Please share your order ID.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px"><span class="icon-badge">⚡</span><h3>Automated Seller Alerts</h3></div>
+        <p style="margin-top:12px">Zapier-style workflow: when a purchase happens, the seller receives an instant WhatsApp + email notification to prepare pickup.</p>
+        <div class="code-mono">
+          TRIGGER: order.created<br>
+          → send WhatsApp(seller.phone, "New sale!")<br>
+          → send Email(seller.email, template=sale)<br>
+          → update Sheet(sales_log)
+        </div>
+      </div>
+    </div>
+
+    <section style="margin-top:64px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="background:var(--primary);color:var(--primary-fg);padding:4px 10px;border-radius:6px;font-family:ui-monospace,monospace;font-size:12px">JAVA</span>
+        <h2 style="font-size:26px">Backend Terminal (Interactive)</h2>
+      </div>
+      <p style="color:var(--muted);margin-top:8px;font-size:14px">Live simulation of the Java <code>MarketplaceApp</code> menu logic — try depositing funds and checking your balance.</p>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="tb-r"></span><span class="tb-y"></span><span class="tb-g"></span>
+          <span class="terminal-title">MarketplaceApp.java</span>
+        </div>
+        <div id="terminal-log" class="terminal-log"></div>
+        <form id="terminal-form" class="terminal-form" autocomplete="off">
+          <span class="prompt">#</span>
+          <input id="terminal-input" type="text" placeholder="Enter input…" aria-label="Terminal input" />
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> EduMarket — TUT Joint Group Assignment prototype.</p>
+    <p>Digital Entrepreneurship for Sustainable Community Development — South Africa.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+var products = [
+  { title: "Java Programming Textbook", price: 250, tag: "Used · Good", seller: "Sipho M." },
+  { title: "Calculus Peer Tutoring (1hr)", price: 80, tag: "Subscription", seller: "Naledi K." },
+  { title: "Statistics Notes Bundle", price: 45, tag: "Digital", seller: "Aisha P." },
+  { title: "Accounting 1st Year Kit", price: 320, tag: "Used · Like New", seller: "Kabelo D." },
+  { title: "Physics Study Group Access", price: 60, tag: "Subscription", seller: "Thandi R." },
+  { title: "IT Systems Textbook", price: 180, tag: "Used · Fair", seller: "Lerato V." }
+];
+document.getElementById("products").innerHTML = products.map(function (p) {
+  return '<article class="card product">'
+    + '<div class="product-img"></div>'
+    + '<div style="flex:1"><span class="tag">' + p.tag + '</span>'
+    + '<h3>' + p.title + '</h3>'
+    + '<p class="seller">Seller: ' + p.seller + '</p></div>'
+    + '<div class="product-foot"><span class="price">R' + p.price + '</span>'
+    + '<button class="btn btn-secondary">Add</button></div>'
+    + '</article>';
+}).join("");
+</script>
+<script src="app.js"></script>
+</body>
+</html>
